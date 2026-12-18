@@ -52,7 +52,7 @@ public class Doctor extends Person {
             boolean active) {
 
         super(id, fullName, phone);
-
+        validateId(id);
         validateUserId(userId);
         validateDepartmentId(departmentId);
         validateSpecialty(specialty);
@@ -105,6 +105,12 @@ public class Doctor extends Person {
         }
     }
 
+    private static void validateId(int id) {
+    if (id <= 0) {
+        throw new IllegalArgumentException(
+                "Doctor ID must be positive.");
+    }
+    }
 
     // Override display name
     @Override

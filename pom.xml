@@ -42,7 +42,7 @@
  <configuration>
  <mainClass>com.careflow.app.Launcher</mainClass>
  <options>
- <option>--enable-native-access=javafx.graphics,ALLUNNAMED</option>
+ <option>--enable-native-access=javafx.graphics,ALL-UNNAMED</option>
  </options>
  </configuration>
  </plugin>

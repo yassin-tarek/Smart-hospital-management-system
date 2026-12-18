@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.careflow.controller.MainController"
+            styleClass="app-root">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="230" minWidth="230">
+
+            <HBox styleClass="brand-box" alignment="CENTER_LEFT" spacing="10">
+                <Label text="+" styleClass="brand-mark"/>
+                <VBox>
+                    <Label text="CareFlow" styleClass="brand-name"/>
+                    <Label text="HOSPITAL SYSTEM" styleClass="brand-sub"/>
+                </VBox>
+            </HBox>
+
+            <!-- MainController adds one button here per allowed screen -->
+            <VBox fx:id="menuBox" styleClass="menu-box" spacing="4"
+                  VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="user-card" spacing="2">
+                <Label fx:id="userNameLabel" styleClass="user-name"/>
+                <Label fx:id="userRoleLabel" styleClass="user-role"/>
+                <Button text="Log out" maxWidth="Infinity"
+                        styleClass="logout-button"
+                        accessibleText="Log out"
+                        onAction="#handleLogout"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="main-area">
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT">
+                <VBox>
+                    <Label fx:id="pageTitleLabel" styleClass="page-title"/>
+                    <Label text="Hospital operations" styleClass="page-subtitle"/>
+                </VBox>
+            </HBox>
+            <StackPane fx:id="contentPane" styleClass="content-pane"
+                       VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+</BorderPane>
