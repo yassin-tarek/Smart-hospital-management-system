@@ -1,5 +1,8 @@
 package com.careflow;
-
+import com.careflow.database.TransactionManagerTest;
+import com.careflow.service.AppointmentServiceTest;
+import com.careflow.service.DoctorScheduleTest;
+import com.careflow.state.AppointmentStateTest;
 import java.util.List;
 
 /**
@@ -14,11 +17,15 @@ import java.util.List;
 public class TestRunner {
 
     // Add each new test class to this list.
-    private static final List<TestCase> TESTS = List.of(
-            new PasswordHasherTest(),
-            new RoleNavigationTest(),
-            new AuthServiceTest()
-    );
+private static final List<TestCase> TESTS = List.of(
+        new PasswordHasherTest(),
+        new RoleNavigationTest(),
+        new AuthServiceTest(),
+        new AppointmentStateTest(),
+        new DoctorScheduleTest(),
+        new TransactionManagerTest(),
+        new AppointmentServiceTest()
+);
 
     public static void main(String[] args) {
 
