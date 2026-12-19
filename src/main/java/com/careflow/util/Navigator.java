@@ -8,10 +8,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * Loads FXML files and switches what the window shows.
@@ -22,6 +25,7 @@ public class Navigator {
     private static final String LOGIN_FXML = "/fxml/login.fxml";
     private static final String MAIN_FXML = "/fxml/main.fxml";
     private static final String THEME_CSS = "/css/theme.css";
+    private static final String COMPONENTS_CSS = "/css/components.css";
 
     private final Stage stage;
     private final AppContext context;
@@ -74,6 +78,35 @@ public class Navigator {
         contentArea.getChildren().setAll(content);
     }
 
+    /**
+     * Opens a window that blocks the main window until it is closed.
+     * "setup" receives the dialog's controller before the window is shown,
+     * so the caller can hand it data (for example the patient to edit).
+     * This method returns after the dialog has been closed.
+     */
+    @SuppressWarnings("unchecked")
+    public <C> void openDialog(
+            String fxmlPath, String title, Consumer<C> setup) {
+
+        FXMLLoader loader = createLoader(fxmlPath);
+        Parent root = load(loader, fxmlPath);
+
+        if (setup != null) {
+            setup.accept((C) loader.getController());
+        }
+
+        Stage dialog = new Stage();
+        dialog.initOwner(stage);
+        dialog.initModality(Modality.WINDOW_MODAL);
+        dialog.setTitle(title);
+
+        Scene scene = new Scene(root);
+        scene.getStylesheets().addAll(stylesheets());
+        dialog.setScene(scene);
+
+        dialog.showAndWait();
+    }
+
     // ----- helpers -----
 
     private void showWindow(
@@ -85,7 +118,7 @@ public class Navigator {
         Parent root = load(loader, fxmlPath);
 
         Scene scene = new Scene(root, width, height);
-        scene.getStylesheets().add(stylesheet());
+        scene.getStylesheets().addAll(stylesheets());
 
         stage.setScene(scene);
         stage.setMinWidth(minWidth);
@@ -116,11 +149,14 @@ public class Navigator {
         }
     }
 
-    private String stylesheet() {
-        URL url = Navigator.class.getResource(THEME_CSS);
+    private List<String> stylesheets() {
+        return List.of(resourceUrl(THEME_CSS), resourceUrl(COMPONENTS_CSS));
+    }
+
+    private String resourceUrl(String path) {
+        URL url = Navigator.class.getResource(path);
         if (url == null) {
-            throw new HospitalException(
-                    "Style file not found: " + THEME_CSS);
+            throw new HospitalException("Style file not found: " + path);
         }
         return url.toExternalForm();
     }

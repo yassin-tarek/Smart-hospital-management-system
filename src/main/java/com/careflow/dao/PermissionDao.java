@@ -63,4 +63,38 @@ public class PermissionDao {
             statement.executeUpdate();
         }
     }
+
+    // 3. Replace everything a role may do, all or nothing
+    public void replaceForRole(Role role, Set<Permission> permissions)
+            throws SQLException {
+
+        try (Connection connection = DatabaseConnection.getConnection()) {
+
+            connection.setAutoCommit(false);
+
+            try {
+                try (PreparedStatement delete = connection.prepareStatement(
+                        "DELETE FROM role_permission WHERE role = ?")) {
+                    delete.setString(1, role.name());
+                    delete.executeUpdate();
+                }
+
+                try (PreparedStatement insert = connection.prepareStatement(
+                        "INSERT INTO role_permission (role, permission) "
+                                + "VALUES (?, ?)")) {
+                    for (Permission permission : permissions) {
+                        insert.setString(1, role.name());
+                        insert.setString(2, permission.name());
+                        insert.executeUpdate();
+                    }
+                }
+
+                connection.commit();
+
+            } catch (SQLException | RuntimeException e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
 }

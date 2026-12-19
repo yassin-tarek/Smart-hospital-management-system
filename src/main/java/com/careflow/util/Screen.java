@@ -16,7 +16,7 @@ import java.util.List;
 public enum Screen {
 
     OVERVIEW("Overview", "/fxml/placeholder.fxml"),
-    PATIENTS("Patients", "/fxml/placeholder.fxml",
+    PATIENTS("Patients", "/fxml/patients.fxml",
             Permission.PATIENT_MANAGE),
     APPOINTMENTS("Appointments", "/fxml/placeholder.fxml",
             Permission.APPOINTMENT_MANAGE),
@@ -30,7 +30,7 @@ public enum Screen {
             Permission.BILLING_MANAGE),
     REPORTS("Reports", "/fxml/placeholder.fxml",
             Permission.REPORT_VIEW),
-    ADMINISTRATION("Administration", "/fxml/placeholder.fxml",
+    ADMINISTRATION("Administration", "/fxml/administration.fxml",
             Permission.ADMIN_MANAGE);
 
     private final String title;

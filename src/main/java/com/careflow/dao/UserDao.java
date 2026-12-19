@@ -10,6 +10,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -110,6 +112,56 @@ public class UserDao {
             statement.setInt(3, userId);
 
             statement.executeUpdate();
+        }
+    }
+
+    // 4. Every user, in username order
+    public List<User> findAll() throws SQLException {
+
+        String sql = "SELECT * FROM app_user ORDER BY username";
+
+        List<User> users = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                users.add(mapUser(resultSet));
+            }
+        }
+        return users;
+    }
+
+    // 5. Change the name and role of a user
+    public boolean updateProfile(int id, String fullName, Role role)
+            throws SQLException {
+
+        String sql = "UPDATE app_user SET full_name = ?, role = ? WHERE id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, fullName);
+            statement.setString(2, role.name());
+            statement.setInt(3, id);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
+    // 6. Switch an account on or off (accounts are never deleted)
+    public boolean setActive(int id, boolean active) throws SQLException {
+
+        String sql = "UPDATE app_user SET is_active = ? WHERE id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, active ? 1 : 0);
+            statement.setInt(2, id);
+
+            return statement.executeUpdate() > 0;
         }
     }
 
