@@ -7,6 +7,7 @@ import com.careflow.controller.PatientController;
 import com.careflow.controller.PatientFormController;
 import com.careflow.controller.PatientHistoryController;
 import com.careflow.controller.PlaceholderController;
+import com.careflow.controller.QueueController;
 import com.careflow.controller.UserController;
 import com.careflow.dao.DoctorDao;
 import com.careflow.dao.PermissionDao;
@@ -19,9 +20,11 @@ import com.careflow.service.AuthService;
 import com.careflow.service.DepartmentService;
 import com.careflow.service.DoctorService;
 import com.careflow.service.PatientService;
+import com.careflow.service.QueueService;
 import com.careflow.service.Session;
 import com.careflow.service.UserService;
 import com.careflow.service.impl.AppointmentServiceImpl;
+import com.careflow.service.impl.QueueServiceImpl;
 import com.careflow.service.proxy.AppointmentServiceProxy;
 import com.careflow.util.BackgroundRunner;
 import com.careflow.util.Navigator;
@@ -50,6 +53,7 @@ public class AppContext {
     private final DepartmentService departmentService;
     private final UserService userService;
     private final AppointmentService appointmentService;
+    private final QueueService queueService;
 
     private final BackgroundRunner backgroundRunner;
     private final Navigator navigator;
@@ -75,6 +79,7 @@ public class AppContext {
         this.appointmentService = new AppointmentServiceProxy(
                 new AppointmentServiceImpl(transactionManager, session),
                 accessControl);
+        this.queueService = new QueueServiceImpl(transactionManager);
 
         this.backgroundRunner = new BackgroundRunner();
         this.navigator = new Navigator(stage, this);
@@ -117,6 +122,10 @@ public class AppContext {
         if (type == UserController.class) {
             return new UserController(userService, backgroundRunner);
         }
+        if (type == QueueController.class) {
+            return new QueueController(
+                    queueService, session, accessControl);
+        }
 
         throw new IllegalArgumentException(
                 "Unknown controller: " + type.getName());
@@ -130,7 +139,14 @@ public class AppContext {
         return navigator;
     }
 
-    /** Stops background threads when the application closes. */
+    public QueueService getQueueService() {
+        return queueService;
+    }
+
+    public TransactionManager getTransactionManager() {
+        return transactionManager;
+    }
+
     public void shutdown() {
         backgroundRunner.shutdown();
     }
