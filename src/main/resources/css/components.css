@@ -1,0 +1,59 @@
+.screen-root {
+    -fx-background-color: -cf-bg;
+}
+
+.dialog-root {
+    -fx-background-color: white;
+}
+
+.dialog-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+
+.muted-label {
+    -fx-text-fill: -cf-muted;
+    -fx-font-size: 12px;
+}
+
+.filter-bar {
+    -fx-background-color: white;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.secondary-button {
+    -fx-background-color: white;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -cf-text;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #eef3f9;
+    -fx-border-color: -cf-blue;
+}
+
+.danger-button {
+    -fx-background-color: -cf-danger;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-opacity: 0.9;
+}
+
+.table-row-cell.inactive-row {
+    -fx-opacity: 0.55;
+}
