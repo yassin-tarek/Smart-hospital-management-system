@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.careflow.controller.PatientFormController"
+      spacing="12"
+      prefWidth="460"
+      styleClass="dialog-root">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label fx:id="titleLabel" text="Patient" styleClass="dialog-title"/>
+
+    <Label fx:id="errorLabel"
+           styleClass="error-label"
+           wrapText="true"
+           managed="false"
+           visible="false"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="135" prefWidth="145"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="250"/>
+        </columnConstraints>
+
+        <Label text="Full Name *" styleClass="field-label"
+               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="fullNameField" promptText="Full name"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Phone *" styleClass="field-label"
+               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="phoneField" promptText="e.g. 01012345678"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Date of Birth *" styleClass="field-label"
+               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="birthDatePicker" maxWidth="Infinity"
+                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Address *" styleClass="field-label"
+               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="addressField" promptText="Street, city"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Emergency Contact *" styleClass="field-label"
+               GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="emergencyNameField" promptText="Contact name"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Emergency Phone *" styleClass="field-label"
+               GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="emergencyPhoneField" promptText="Contact phone"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Allergies" styleClass="field-label"
+               GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextArea fx:id="allergiesArea" prefRowCount="3" wrapText="true"
+                  promptText="Optional"
+                  GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <padding>
+            <Insets top="6"/>
+        </padding>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="cancelButton"
+                text="Cancel"
+                cancelButton="true"
+                styleClass="secondary-button"
+                onAction="#handleCancel"/>
+        <Button fx:id="saveButton"
+                text="Save"
+                defaultButton="true"
+                styleClass="primary-button"
+                onAction="#handleSave"/>
+    </HBox>
+</VBox>

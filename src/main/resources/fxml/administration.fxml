@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+<!-- The Administration screen only holds two sections. Each section is its own
+     FXML file with its own controller, pulled in with fx:include. -->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="screen-root">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <top>
+        <Label text="Administration" styleClass="page-title"/>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <BorderPane.margin>
+                <Insets top="12"/>
+            </BorderPane.margin>
+            <tabs>
+                <Tab text="Doctors &amp; departments">
+                    <content>
+                        <fx:include source="doctors.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Accounts &amp; settings">
+                    <content>
+                        <fx:include source="users.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

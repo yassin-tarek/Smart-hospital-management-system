@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<SplitPane dividerPositions="0.28" xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.careflow.controller.ConsultationController">
+
+    <!-- Left panel: active appointments & patient history -->
+    <VBox spacing="12" styleClass="card" minWidth="260">
+        <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Appointments" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Refresh" onAction="#refresh" styleClass="secondary-button"/>
+        </HBox>
+        <ListView fx:id="appointmentList" VBox.vgrow="ALWAYS" prefHeight="280"/>
+
+        <Label text="Patient Visit History" styleClass="section-title"/>
+        <ListView fx:id="historyList" prefHeight="180"/>
+    </VBox>
+
+    <!-- Right panel: workspace -->
+    <ScrollPane fitToWidth="true" styleClass="screen-scroll">
+        <content>
+            <VBox spacing="14" styleClass="card">
+                <padding><Insets top="16" right="18" bottom="18" left="18"/></padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2">
+                        <Label fx:id="patientHeaderLabel" text="Select an appointment to begin" styleClass="page-title"/>
+                        <Label fx:id="statusLabel" text="" styleClass="page-subtitle"/>
+                        <Label fx:id="allergiesLabel" text="" styleClass="allergy-banner"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="startButton" text="Start Visit" onAction="#handleStartVisit" styleClass="secondary-button"/>
+                    <Button fx:id="saveDraftButton" text="Save Draft" onAction="#handleSaveDraft" styleClass="secondary-button"/>
+                    <Button fx:id="completeButton" text="Complete Visit" onAction="#handleCompleteVisit" styleClass="primary-button"/>
+                </HBox>
+
+                <!-- Vital signs -->
+                <VBox spacing="8" styleClass="sub-card">
+                    <Label text="Vital Signs" styleClass="section-title"/>
+                    <GridPane hgap="12" vgap="8">
+                        <Label text="Systolic (mmHg)" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="systolicField" promptText="120" prefWidth="110" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                        <Label text="Diastolic (mmHg)" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <TextField fx:id="diastolicField" promptText="80" prefWidth="110" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Heart Rate (bpm)" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="heartRateField" promptText="75" prefWidth="110" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+                        <Label text="Temp (C)" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                        <TextField fx:id="temperatureField" promptText="36.8" prefWidth="110" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                        <Label text="Oxygen (%)" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+                        <TextField fx:id="oxygenField" promptText="98" prefWidth="110" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Symptoms, Diagnosis, Notes -->
+                <GridPane hgap="12" vgap="8">
+                    <Label text="Symptoms" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="symptomsArea" prefRowCount="2" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                    <Label text="Diagnosis *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <TextArea fx:id="diagnosisArea" prefRowCount="2" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+                <VBox spacing="4">
+                    <Label text="Doctor Notes" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" prefRowCount="2" wrapText="true"/>
+                </VBox>
+
+                <!-- Diagnostic Tests -->
+                <VBox spacing="8" styleClass="sub-card">
+                    <Label text="Diagnostic Tests" styleClass="section-title"/>
+                    <HBox spacing="8">
+                        <TextField fx:id="testNameField" promptText="e.g., CBC, ECG, Chest X-Ray" HBox.hgrow="ALWAYS"/>
+                        <Button text="Request Test" onAction="#handleAddTest" styleClass="secondary-button"/>
+                        <Button text="Record Result" onAction="#handleRecordTestResult" styleClass="secondary-button"/>
+                    </HBox>
+                    <TableView fx:id="testsTable" prefHeight="120">
+                        <columns>
+                            <TableColumn fx:id="testNameCol" text="Test" prefWidth="200"/>
+                            <TableColumn fx:id="testStatusCol" text="Status" prefWidth="120"/>
+                            <TableColumn fx:id="testResultCol" text="Result" prefWidth="320"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Prescription Builder -->
+                <VBox spacing="8" styleClass="sub-card">
+                    <Label text="Prescription" styleClass="section-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <ComboBox fx:id="medicationCombo" promptText="Medication" prefWidth="210"/>
+                        <TextField fx:id="dosageField" promptText="Dosage (e.g. 500mg)" prefWidth="125"/>
+                        <TextField fx:id="frequencyField" promptText="Freq (e.g. 2x/day)" prefWidth="125"/>
+                        <TextField fx:id="durationField" promptText="Days" prefWidth="65"/>
+                        <TextField fx:id="quantityField" promptText="Qty" prefWidth="65"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <TextField fx:id="instructionsField" promptText="Optional instructions (e.g., after meals)" HBox.hgrow="ALWAYS"/>
+                        <Button text="Add Medication" onAction="#handleAddMedication" styleClass="secondary-button"/>
+                        <Button text="Remove Selected" onAction="#handleRemoveMedication" styleClass="danger-outline-button"/>
+                    </HBox>
+                    <TableView fx:id="rxItemsTable" prefHeight="130">
+                        <columns>
+                            <TableColumn fx:id="rxMedCol" text="Medication" prefWidth="200"/>
+                            <TableColumn fx:id="rxDosageCol" text="Dosage" prefWidth="120"/>
+                            <TableColumn fx:id="rxFreqCol" text="Frequency" prefWidth="140"/>
+                            <TableColumn fx:id="rxQtyCol" text="Quantity (Days)" prefWidth="140"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</SplitPane>
