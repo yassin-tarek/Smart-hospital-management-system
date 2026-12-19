@@ -135,15 +135,14 @@ public class QueueController {
                 new ReadOnlyStringWrapper(
                         data.getValue().checkedInAt()));
 
-        queueTable.getColumns().setAll(
-                tokenColumn,
-                patientColumn,
-                doctorColumn,
-                priorityColumn,
-                statusColumn,
-                missedColumn,
-                checkInColumn
-        );
+        queueTable.getColumns().clear();
+        queueTable.getColumns().add(tokenColumn);
+        queueTable.getColumns().add(patientColumn);
+        queueTable.getColumns().add(doctorColumn);
+        queueTable.getColumns().add(priorityColumn);
+        queueTable.getColumns().add(statusColumn);
+        queueTable.getColumns().add(missedColumn);
+        queueTable.getColumns().add(checkInColumn);
 
         queueTable.setColumnResizePolicy(
                 TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
