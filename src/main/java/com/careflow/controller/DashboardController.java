@@ -114,7 +114,8 @@ public class DashboardController implements DomainEventListener {
         for (DailyCount point : data.chartPoints()) {
             series.getData().add(new XYChart.Data<>(point.date(), point.count()));
         }
-        appointmentsChart.getData().setAll(series);
+        appointmentsChart.getData().clear();
+        appointmentsChart.getData().add(series);
 
         activityTable.setItems(FXCollections.observableArrayList(data.activity()));
     }

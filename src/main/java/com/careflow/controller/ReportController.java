@@ -120,14 +120,16 @@ public class ReportController {
         for (DailyRevenue point : bundle.revenueSeries()) {
             revSeries.getData().add(new XYChart.Data<>(point.date(), point.amount() / 100.0));
         }
-        revenueChart.getData().setAll(revSeries);
+        revenueChart.getData().clear();
+        revenueChart.getData().add(revSeries);
 
         XYChart.Series<String, Number> apptSeries = new XYChart.Series<>();
         apptSeries.setName("Appointments");
         for (DailyCount point : bundle.apptSeries()) {
             apptSeries.getData().add(new XYChart.Data<>(point.date(), point.count()));
         }
-        appointmentsChart.getData().setAll(apptSeries);
+        appointmentsChart.getData().clear();
+        appointmentsChart.getData().add(apptSeries);
 
         departmentTable.setItems(FXCollections.observableArrayList(bundle.departments()));
     }
