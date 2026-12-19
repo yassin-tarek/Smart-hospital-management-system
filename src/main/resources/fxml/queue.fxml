@@ -1,0 +1,72 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.careflow.controller.QueueController"
+            styleClass="screen-root">
+
+    <top>
+        <VBox spacing="6">
+            <Label text="Patient Queue" styleClass="page-title"/>
+            <Label text="Manage today's patient check-ins and consultations."
+                   styleClass="page-subtitle"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="refreshButton"
+                        text="Refresh Queue"
+                        onAction="#refreshQueue"
+                        styleClass="secondary-button"/>
+
+                <Button fx:id="callNextButton"
+                        text="Call Next Patient"
+                        onAction="#callNextPatient"
+                        styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <TableView fx:id="queueTable"
+                       VBox.vgrow="ALWAYS"
+                       prefHeight="500"
+                       placeholder="No patients in today's queue."/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="startConsultationButton"
+                        text="Start Consultation"
+                        onAction="#startConsultation"
+                        styleClass="primary-button"/>
+
+                <Button fx:id="skipButton"
+                        text="Skip Patient"
+                        onAction="#skipPatient"
+                        styleClass="secondary-button"/>
+
+                <Button fx:id="completeButton"
+                        text="Complete Consultation"
+                        onAction="#completePatient"
+                        styleClass="primary-button"/>
+            </HBox>
+
+            <Label fx:id="messageLabel"
+                   text="Ready."
+                   styleClass="muted-label"
+                   wrapText="true"/>
+        </VBox>
+    </center>
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+</BorderPane>
