@@ -2,6 +2,8 @@ package com.careflow;
 import com.careflow.database.TransactionManagerTest;
 import com.careflow.service.AppointmentServiceTest;
 import com.careflow.service.DoctorScheduleTest;
+import com.careflow.service.UserServiceTest;
+import com.careflow.util.ValidatorTest;
 import com.careflow.state.AppointmentStateTest;
 import java.util.List;
 
@@ -24,7 +26,9 @@ private static final List<TestCase> TESTS = List.of(
         new AppointmentStateTest(),
         new DoctorScheduleTest(),
         new TransactionManagerTest(),
-        new AppointmentServiceTest()
+        new AppointmentServiceTest(),
+        new UserServiceTest(),
+        new ValidatorTest()
 );
 
     public static void main(String[] args) {
