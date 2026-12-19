@@ -171,3 +171,101 @@
     -fx-font-weight: bold;
     -fx-text-fill: -cf-text;
 }
+
+/* ---------- Stages 6-8: cards, KPIs, tables, buttons ---------- */
+.screen-scroll {
+    -fx-background-color: transparent;
+    -fx-background: -cf-bg;
+}
+.card {
+    -fx-background-color: white;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14;
+}
+.sub-card {
+    -fx-background-color: #f9fbfd;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+.kpi-card {
+    -fx-background-color: white;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14 16 14 16;
+    -fx-spacing: 4;
+}
+.kpi-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-muted;
+}
+.kpi-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+.kpi-teal { -fx-text-fill: -cf-teal; }
+.kpi-blue { -fx-text-fill: -cf-blue; }
+.kpi-danger { -fx-text-fill: -cf-danger; }
+.mini-kpi {
+    -fx-background-color: #f4f7fb;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-spacing: 2;
+}
+.mini-kpi-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cf-text;
+}
+.secondary-button {
+    -fx-background-color: white;
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -cf-text;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #eef3f9;
+}
+.danger-outline-button {
+    -fx-background-color: white;
+    -fx-border-color: -cf-danger;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -cf-danger;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+.danger-outline-button:hover {
+    -fx-background-color: #fdf2f2;
+}
+.allergy-banner {
+    -fx-text-fill: -cf-danger;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.table-view {
+    -fx-border-color: -cf-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.table-view .column-header-background {
+    -fx-background-color: #eef3f9;
+}

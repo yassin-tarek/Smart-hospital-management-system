@@ -1,7 +1,11 @@
 package com.careflow;
 import com.careflow.database.TransactionManagerTest;
 import com.careflow.service.AppointmentServiceTest;
+import com.careflow.service.ConcurrencyTest;
+import com.careflow.service.ConsultationFacadeTest;
 import com.careflow.service.DoctorScheduleTest;
+import com.careflow.service.PharmacyBillingServiceTest;
+import com.careflow.service.ReportServiceTest;
 import com.careflow.service.UserServiceTest;
 import com.careflow.util.ValidatorTest;
 import com.careflow.state.AppointmentStateTest;
@@ -28,7 +32,11 @@ private static final List<TestCase> TESTS = List.of(
         new TransactionManagerTest(),
         new AppointmentServiceTest(),
         new UserServiceTest(),
-        new ValidatorTest()
+        new ValidatorTest(),
+        new ConsultationFacadeTest(),
+        new PharmacyBillingServiceTest(),
+        new ConcurrencyTest(),
+        new ReportServiceTest()
 );
 
     public static void main(String[] args) {

@@ -15,19 +15,19 @@ import java.util.List;
  */
 public enum Screen {
 
-    OVERVIEW("Overview", "/fxml/placeholder.fxml"),
+    OVERVIEW("Overview", "/fxml/dashboard.fxml"),
     PATIENTS("Patients", "/fxml/patients.fxml",
             Permission.PATIENT_MANAGE),
     APPOINTMENTS("Appointments", "/fxml/appointments.fxml",
         Permission.APPOINTMENT_MANAGE),
     QUEUE("Patient Queue", "/fxml/queue.fxml", Permission.QUEUE_MANAGE, Permission.QUEUE_CALL),
-    CONSULTATIONS("Consultations", "/fxml/placeholder.fxml",
+    CONSULTATIONS("Consultations", "/fxml/consultation.fxml",
             Permission.CONSULTATION_MANAGE),
-    PHARMACY("Pharmacy", "/fxml/placeholder.fxml",
+    PHARMACY("Pharmacy", "/fxml/pharmacy.fxml",
             Permission.PHARMACY_MANAGE),
-    BILLING("Billing", "/fxml/placeholder.fxml",
+    BILLING("Billing", "/fxml/billing.fxml",
             Permission.BILLING_MANAGE),
-    REPORTS("Reports", "/fxml/placeholder.fxml",
+    REPORTS("Reports", "/fxml/reports.fxml",
             Permission.REPORT_VIEW),
     ADMINISTRATION("Administration", "/fxml/administration.fxml",
             Permission.ADMIN_MANAGE);
