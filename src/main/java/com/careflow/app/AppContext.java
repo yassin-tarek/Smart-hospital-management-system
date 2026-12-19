@@ -1,5 +1,6 @@
 package com.careflow.app;
 
+import com.careflow.controller.AppointmentController;
 import com.careflow.controller.DoctorController;
 import com.careflow.controller.LoginController;
 import com.careflow.controller.MainController;
@@ -126,7 +127,11 @@ public class AppContext {
             return new QueueController(
                     queueService, session, accessControl);
         }
-
+        if (type == AppointmentController.class) {
+            return new AppointmentController(
+            appointmentService, doctorService, patientService,
+            departmentService, backgroundRunner);
+        }
         throw new IllegalArgumentException(
                 "Unknown controller: " + type.getName());
     }
