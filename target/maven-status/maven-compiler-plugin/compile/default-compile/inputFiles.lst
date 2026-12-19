@@ -5,6 +5,7 @@ C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\controller\LoginController.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\controller\MainController.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\controller\PlaceholderController.java
+C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\dao\DepartmentDao.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\dao\DoctorDao.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\dao\PatientDao.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\dao\PermissionDao.java
@@ -16,6 +17,7 @@ C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\exception\HospitalException.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\exception\UnauthorizedException.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\exception\ValidationException.java
+C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\model\Department.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\model\Doctor.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\model\enums\AppointmentStatus.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\model\enums\InvoiceStatus.java
@@ -32,6 +34,7 @@ C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\model\User.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\service\AccessControl.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\service\AuthService.java
+C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\service\DepartmentService.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\service\DoctorService.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\service\PatientService.java
 C:\Users\yassi\Desktop\Github\Smart-hospital-management-system\src\main\java\com\careflow\service\Session.java
