@@ -2,6 +2,8 @@
 package com.careflow.dao;
 
 import com.careflow.model.QueueEntry;
+import com.careflow.model.enums.Priority;
+import com.careflow.model.enums.QueueStatus;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,8 +16,10 @@ import java.util.Optional;
 public class QueueDao {
 
     // 1. Get the next token number for a specific date
-    public int getNextTokenNumber(Connection connection, LocalDate date)
-            throws SQLException {
+    public int getNextTokenNumber(
+            Connection connection,
+            LocalDate date
+    ) throws SQLException {
 
         String sql = """
                 SELECT COALESCE(MAX(token_no), 0) + 1
@@ -44,14 +48,14 @@ public class QueueDao {
             int appointmentId,
             LocalDate queueDate,
             int tokenNo,
-            String priority,
-            String status
+            Priority priority,
+            QueueStatus status
     ) throws SQLException {
 
         String sql = """
                 INSERT INTO queue_entry
-                (appointment_id, queue_date, token_no, priority, status,
-                 missed_calls, checked_in_at)
+                (appointment_id, queue_date, token_no, priority,
+                 status, missed_calls, checked_in_at)
                 VALUES (?, ?, ?, ?, ?, 0, CURRENT_TIMESTAMP)
                 """;
 
@@ -61,14 +65,14 @@ public class QueueDao {
             statement.setInt(1, appointmentId);
             statement.setString(2, queueDate.toString());
             statement.setInt(3, tokenNo);
-            statement.setString(4, priority);
-            statement.setString(5, status);
+            statement.setString(4, priority.name());
+            statement.setString(5, status.name());
 
             statement.executeUpdate();
         }
     }
 
-    // 3. Find a queue entry by its ID
+    // 3. Find a queue entry by ID
     public Optional<QueueEntry> findById(
             Connection connection,
             int id
@@ -96,7 +100,7 @@ public class QueueDao {
         return Optional.empty();
     }
 
-    // 4. Map database row to QueueEntry object
+    // 4. Convert database row into QueueEntry
     private QueueEntry mapQueueEntry(ResultSet result)
             throws SQLException {
 
